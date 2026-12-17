@@ -54,7 +54,7 @@
     box.hidden = true; box.textContent = ''; document.body.classList.remove('out');
     window.startApp(ref, api, me, S, { out, password: C.login === 'password' ? async p => chk(await sb.auth.updateUser({ password: p })) : null });
     let t = Date.now(); for (const k of ['pointerdown', 'keydown', 'scroll']) addEventListener(k, () => { t = Date.now(); }, { passive: true, capture: true });
-    setInterval(() => { if (Date.now() - t > 45 * 60000 && !api.pending().length) out(); }, 60000);
+    setInterval(() => { if (Date.now() - t > 8 * 3600000 && !api.pending().length) out(); }, 60000);
     sb.auth.onAuthStateChange(e => { if (e === 'SIGNED_OUT') location.reload(); });
   }
   (async () => {
